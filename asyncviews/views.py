@@ -1,5 +1,6 @@
 import asyncio
 import httpx
+import time
 from time import sleep
 from django.http import HttpResponse
 
@@ -26,3 +27,16 @@ async def async_view(request):
 def sync_view(request):
     http_call_sync()
     return HttpResponse("Blocking HTTP request")
+
+
+async def async_timed_view(request):
+    start_time = time.time()
+    
+    await asyncio.sleep(2)  
+    async with httpx.AsyncClient() as client:
+        response = await client.get("https://httpbin.org/delay/1")
+    
+    end_time = time.time()
+    elapsed_time = end_time - start_time
+    
+    return HttpResponse(f"Operação assíncrona concluída em {elapsed_time:.2f} segundos. Status: {response.status_code}")
