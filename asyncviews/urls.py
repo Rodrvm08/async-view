@@ -21,5 +21,6 @@ from . import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', views.async_view),
-    path('sync/', views.sync_view)
+    path('sync/', views.sync_view),
+    path('exe/', views.async_timed_view)
 ]
